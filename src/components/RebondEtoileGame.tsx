@@ -316,7 +316,7 @@ export function RebondEtoileGame() {
   // ── Component ────────────────────────────────────────────────────
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-[#0a0a1a] gap-3 p-4 select-none overflow-hidden">
+    <div role="main" className="flex flex-col items-center justify-center min-h-screen bg-[#0a0a1a] gap-3 p-4 select-none overflow-hidden">
       {/* Header */}
       <div className="text-center relative z-10">
         <h1
