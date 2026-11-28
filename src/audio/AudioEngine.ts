@@ -1,5 +1,5 @@
 /**
- * AudioEngine — Système audio procédural pour Rebond Étoilé
+ * AudioEngine : Système audio procédural pour Rebond Étoilé
  * Créé par Geoffroy
  * Génère musique d'ambiance et effets sonores via Web Audio API
  */

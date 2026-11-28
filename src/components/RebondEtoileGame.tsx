@@ -449,7 +449,7 @@ function drawPegs(ctx: CanvasRenderingContext2D, state: GameState) {
     const bob = Math.sin(time + peg.bobOffset) * 2;
 
     if (peg.hit) {
-      // Hit peg — fading ghost
+      // Hit peg : fading ghost
       const alpha = Math.max(0, 0.15 - peg.glowIntensity * 0.1);
       ctx.globalAlpha = alpha;
       ctx.fillStyle = '#334155';
