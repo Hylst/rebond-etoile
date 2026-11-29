@@ -53,6 +53,8 @@ const PEG_COLORS: Record<string, { fill: string; glow: string; inner: string }> 
 
 export function RebondEtoileGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const shellRef = useRef<HTMLDivElement>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [gameState, setGameState] = useState<GameState>(() => initializeGame(1));
   const [aimAngle, setAimAngle] = useState(Math.PI * 0.5);
   const [aimPower, setAimPower] = useState(0.55);
@@ -71,6 +73,21 @@ export function RebondEtoileGame() {
   const lastSoundComboRef = useRef(0);
 
   const constants = getConstants();
+
+  useEffect(() => {
+    const onChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
+    document.addEventListener('fullscreenchange', onChange);
+    return () => document.removeEventListener('fullscreenchange', onChange);
+  }, []);
+
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (!document.fullscreenElement) await shellRef.current?.requestFullscreen?.();
+      else await document.exitFullscreen?.();
+    } catch {
+      /* refus du navigateur */
+    }
+  }, []);
 
   // Sync refs
   useEffect(() => {
@@ -198,7 +215,7 @@ export function RebondEtoileGame() {
   // ── Input ────────────────────────────────────────────────────────
 
   const handleMouseMove = useCallback(
-    (e: React.MouseEvent<HTMLCanvasElement>) => {
+    (e: { clientX: number; clientY: number }) => {
       initAudio();
       const canvas = canvasRef.current;
       if (!canvas) return;
@@ -316,7 +333,7 @@ export function RebondEtoileGame() {
   // ── Component ────────────────────────────────────────────────────
 
   return (
-    <div role="main" className="flex flex-col items-center justify-center min-h-screen bg-[#0a0a1a] gap-3 p-4 select-none overflow-hidden">
+    <div ref={shellRef} role="main" className={`flex flex-col items-center justify-center min-h-screen bg-[#0a0a1a] gap-3 p-4 select-none overflow-hidden ${isFullscreen ? 'justify-start pt-2' : ''}`}>
       {/* Header */}
       <div className="text-center relative z-10">
         <h1
@@ -344,10 +361,14 @@ export function RebondEtoileGame() {
           height={CANVAS_HEIGHT}
           onClick={handleCanvasClick}
           onMouseMove={handleMouseMove}
-          className="rounded-2xl shadow-[0_0_60px_rgba(120,80,255,0.3)] cursor-crosshair max-h-[75vh] w-auto"
+          onPointerMove={handleMouseMove}
+          className="rounded-2xl shadow-[0_0_60px_rgba(120,80,255,0.3)] cursor-crosshair w-auto"
           style={{
             border: '3px solid rgba(120,80,255,0.3)',
             imageRendering: 'auto',
+            maxWidth: '100%',
+            maxHeight: isFullscreen ? 'calc(100dvh - 7.5rem)' : '75vh',
+            touchAction: 'none',
           }}
         />
 
@@ -386,6 +407,13 @@ export function RebondEtoileGame() {
           className="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 transition-colors border border-slate-700 hover:border-violet-500/50"
         >
           {sfxEnabled ? '🔊 ON' : '🔇 OFF'}
+        </button>
+        <button
+          onClick={toggleFullscreen}
+          aria-label={isFullscreen ? 'Quitter le plein écran' : 'Passer en plein écran'}
+          className="min-h-11 px-4 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 transition-colors border border-slate-700 hover:border-violet-500/50"
+        >
+          {isFullscreen ? '⤡ Quitter' : '⛶ Plein écran'}
         </button>
         <span className="text-slate-600 hidden sm:inline">|</span>
         <span>🎯 Puissance: <b className="text-indigo-300">{Math.round(aimPower * 100)}%</b></span>
