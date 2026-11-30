@@ -381,14 +381,15 @@ export function RebondEtoileGame() {
               </h2>
               <div className="text-slate-300 text-sm space-y-2 text-left">
                 <p>🖱️ <b>Souris</b> : Viser et déplacer le panier</p>
+                <p>📱 <b>Tactile</b> : le doigt vise et déplace le panier</p>
                 <p>⬆️⬇️ <b>Flèches haut/bas</b> : Puissance ±</p>
                 <p>⬅️➡️ <b>Flèches gauche/droite</b> : Angle ±</p>
-                <p>🎯 <b>Clic / Espace</b> : Lancer la balle</p>
+                <p>🎯 <b>Clic, tap ou Espace</b> : Lancer la balle</p>
                 <p>🅰️♎ <b>Q/D</b> ou <b>A/D</b> : Déplacer le panier</p>
                 <p>🎵 <b>M</b> : Musique ON/OFF | <b>N</b> : SFX ON/OFF</p>
                 <p>🔄 <b>R</b> : Recommencer / Niveau suivant</p>
               </div>
-              <p className="text-violet-400 text-xs mt-3">Cliquez pour jouer !</p>
+              <p className="text-violet-400 text-xs mt-3">Cliquez ou touchez pour jouer !</p>
             </div>
           </div>
         )}
