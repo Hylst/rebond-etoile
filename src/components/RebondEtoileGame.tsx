@@ -349,7 +349,7 @@ export function RebondEtoileGame() {
           ✨ REBOND ÉTOILÉ ✨
         </h1>
         <p className="text-violet-300/70 text-sm" style={{ fontFamily: "'Fredoka', sans-serif" }}>
-          Créé par Geoffroy Streit (Hylst), avec l'aide d'une IA
+          Créé par Geoffroy Streit (Hylst), avec l'aide d'une IA · Graphismes générés par IA
         </p>
       </div>
 
